@@ -3022,6 +3022,16 @@ class _ClassInfo(_BlockInfo):
 
     def __init__(self, name, class_or_struct, clean_lines, linenum):
         _BlockInfo.__init__(self, linenum, False)
+class _ClassInfo(_BlockInfo):
+    """Stores information about a class."""
+
+    def CheckBegin(self, filename, clean_lines, linenum, error):
+        # Look for a bare ':'
+        if re.search("(^|[^:]):($|[^:])", clean_lines.elided[linenum]):
+            self.is_derived = True
+
+    def __init__(self, name, class_or_struct, clean_lines, linenum):
+        _BlockInfo.__init__(self, linenum, False)
         self.name = name
         self.is_derived = False
         self.check_namespace_indentation = True
@@ -3049,11 +3059,6 @@ class _ClassInfo(_BlockInfo):
             if not depth:
                 self.last_line = i
                 break
-
-    def CheckBegin(self, filename, clean_lines, linenum, error):
-        # Look for a bare ':'
-        if re.search("(^|[^:]):($|[^:])", clean_lines.elided[linenum]):
-            self.is_derived = True
 
     def CheckEnd(self, filename, clean_lines, linenum, error):
         # If there is a DISALLOW macro, it should appear near the end of
@@ -3096,11 +3101,6 @@ class _ClassInfo(_BlockInfo):
                 3,
                 f"Closing brace should be aligned with beginning of {parent}",
             )
-
-
-class _NamespaceInfo(_BlockInfo):
-    """Stores information about a namespace."""
-
     def __init__(self, name, linenum):
         _BlockInfo.__init__(self, linenum, False)
         self.name = name or ""
