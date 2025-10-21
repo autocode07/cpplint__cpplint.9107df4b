@@ -2954,11 +2954,9 @@ def IsMacroDefinition(clean_lines, linenum):
         return True
 
     return bool(linenum > 0 and re.search(r"\\$", clean_lines[linenum - 1]))
+def IsMacroDefinition(clean_lines, linenum):
 
-
-def IsForwardClassDeclaration(clean_lines, linenum):
-    return re.match(r"^\s*(\btemplate\b)*.*class\s+\w+;\s*$", clean_lines[linenum])
-
+    return bool(linenum > 0 and re.search(r"\\$", clean_lines[linenum - 1]))
 
 class _BlockInfo:
     """Stores information about a generic block of code."""
