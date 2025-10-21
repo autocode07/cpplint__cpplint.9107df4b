@@ -1654,8 +1654,8 @@ class _FunctionState:
 
     def Count(self):
         """Count line in current function body."""
-        if self.in_a_function:
-            self.lines_in_function += 1
+        """TODO: Implement this function"""
+        pass
 
     def Check(self, error, filename, linenum):
         """Report if too many lines in function body.
